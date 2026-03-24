@@ -1,8 +1,8 @@
-/* 1. The "Cyber Grid" Background */
+
 body {
   margin: 0;
-  background-color: #030508; /* Deep Midnight Black */
-  /* This creates the faint green grid from the first image */
+  background-color: #030508; 
+  
   background-image: 
     linear-gradient(rgba(0, 255, 127, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(0, 255, 127, 0.05) 1px, transparent 1px);
@@ -15,24 +15,24 @@ body {
   min-height: screen;
 }
 
-/* 2. The Main Title Glow (The "Lovable" Part) */
+
 .hero-text {
   font-family: 'Inter', sans-serif;
   font-weight: 800;
   font-size: 4.5rem;
   text-align: center;
   line-height: 1.1;
-  /* Glowing Text Effect */
+  
   color: #00ff7f; 
   text-shadow: 
     0 0 10px rgba(0, 255, 127, 0.8),
     0 0 40px rgba(0, 255, 127, 0.3);
 }
 
-/* 3. Futuristic Feature Cards (Glassmorphism) */
+
 .feature-card {
-  background: rgba(255, 255, 255, 0.03); /* Semi-transparent */
-  backdrop-filter: blur(10px); /* Blurs the grid behind it */
+  background: rgba(255, 255, 255, 0.03); 
+  backdrop-filter: blur(10px); 
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   padding: 2rem;
@@ -46,7 +46,7 @@ body {
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
 }
 
-/* 4. The Pulsing Traffic Indicators */
+
 .status-dot {
   width: 12px;
   height: 12px;

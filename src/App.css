@@ -1,18 +1,17 @@
-/* ── SCROLLBAR FIX ─────────────────────────────── */
-/* Change overflow: hidden → overflow-x: hidden so page can scroll */
+
 body {
   margin: 0;
   font-family: 'Inter', sans-serif;
-  overflow-x: hidden; /* was: overflow: hidden  ← THIS was blocking scroll */
+  overflow-x: hidden; 
 }
 
-/* ── Custom scrollbar styling ──────────────────── */
+
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: #030508; }
 ::-webkit-scrollbar-thumb { background: #1e2a38; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #00ff7f44; }
 
-/* ── HERO SECTION ──────────────────────────────── */
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Orbitron:wght@700&display=swap');
 
 .hero-section {
@@ -208,7 +207,7 @@ body {
   margin: 0;
 }
 
-/* ── FOOTER ────────────────────────────────────── */
+
 .site-footer {
   text-align: center;
   color: #3a4a5a;
