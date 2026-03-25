@@ -1,4 +1,9 @@
 import { useEffect, useState } from "react";
+import { getUsers } from '../../utils/api';
+
+useEffect(() => {
+  getUsers().then(data => setUsers(data));
+}, []);
 
 const AlertPopup = ({ message, type, visible, onClose }) => {
   const [show, setShow] = useState(false);

@@ -1,3 +1,9 @@
+import { getUsers } from '../../utils/api';
+
+useEffect(() => {
+  getUsers().then(data => setUsers(data));
+}, []);
+
 const TrafficSignal = ({ active, size = "md" }) => {
   const circleSize = size === "sm" ? 12 : 18;
 

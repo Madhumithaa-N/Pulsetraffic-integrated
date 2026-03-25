@@ -14,6 +14,9 @@ ALLOWED_HOSTS = ['*']
 
 # ── Installed Apps ──────────────────────────────────────
 INSTALLED_APPS = [
+
+    'daphne',
+    'channels',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -24,6 +27,12 @@ INSTALLED_APPS = [
     'corsheaders',          
     'traffic',              
 ]
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",
+    },
+}
 
 # ── Middleware ──────────────────────────────────────────
 MIDDLEWARE = [
@@ -42,7 +51,7 @@ ROOT_URLCONF = 'backend.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -55,17 +64,17 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'backend.wsgi.application'
+ASGI_APPLICATION = 'backend.asgi.application'
 
 # ── Database (PostgreSQL) ───────────────────────────────
 DATABASES = {
     'default': {
-        'ENGINE':   'django.db.backends.postgresql',
-        'NAME':     os.getenv('DB_NAME'),
-        'USER':     os.getenv('DB_USER'),
-        'PASSWORD': os.getenv('DB_PASSWORD'),
-        'HOST':     os.getenv('DB_HOST'),
-        'PORT':     os.getenv('DB_PORT'),
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'pulsetraffic',
+        'USER': 'postgres',
+        'PASSWORD': 'madhu@17',  
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
@@ -83,5 +92,10 @@ REST_FRAMEWORK = {
 
 # ── Static files ────────────────────────────────────────
 STATIC_URL = '/static/'
+
+STATIC_ROOT = BASE_DIR/'static'
+STATICFILES_DIRS = [
+    'pulsetraffic/static',
+]
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'

@@ -1,24 +1,16 @@
-const BASE_URL = "http://127.0.0.1:8000/api";
+import axios from "axios";
 
-// ✅ Get all users
-export const getUsers = async () => {
-  const res = await fetch(`${BASE_URL}/locations/`);
-  return res.json();
+const api = axios.create({
+  baseURL: "http://localhost:8000/api",
+  timeout: 10000,
+});
+
+export const trafficAPI = {
+  getZones: () => api.get("/zones/").then(res => res.data.zones),
+  getSignals: () => api.get("/signals/").then(res => res.data.signals),
+  getAlerts: () => api.get("/alerts/").then(res => res.data.alerts),
+  getEvents: () => api.get("/events/").then(res => res.data.events),
+  getDashboard: () => api.get("/dashboard/").then(res => res.data),
 };
 
-// ✅ Send user location
-export const sendUserLocation = async (data) => {
-  await fetch(`${BASE_URL}/location/`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(data),
-  });
-};
-
-// ✅ Get alerts
-export const getAlerts = async () => {
-  const res = await fetch(`${BASE_URL}/alerts/`);
-  return res.json();
-};
+export default api;

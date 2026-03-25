@@ -2,20 +2,9 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    # Alerts
-    path('alerts/',         views.alerts_list,  name='alerts-list'),
-    path('alerts/clear/',   views.alerts_clear, name='alerts-clear'),
-
-    # Users
-    path('users/',          views.users_list,   name='users-list'),
-    path('users/update/',   views.users_update, name='users-update'),
-
-    # Ambulance
-    path('ambulance/',          views.ambulance_status,   name='ambulance-status'),
-    path('ambulance/toggle/',   views.ambulance_toggle,   name='ambulance-toggle'),
-    path('ambulance/position/', views.ambulance_position, name='ambulance-position'),
-
-    # Signals
-    path('signals/',        views.signals_list,  name='signals-list'),
-    path('signals/update/', views.signal_update, name='signal-update'),
+    path('alerts/',              views.alerts_view,    name='alerts-list'),
+    path('zones/',               views.zones_view,     name='zones-list'),
+    path('signals/',             views.signals_view,   name='signals-list'),
+    path('events/',              views.events_view,    name='events-list'),
+    path('dashboard/',           views.dashboard_view, name='dashboard'),
 ]

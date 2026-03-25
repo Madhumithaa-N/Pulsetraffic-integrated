@@ -1,0 +1,219 @@
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden; 
+}
+
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #030508; }
+::-webkit-scrollbar-thumb { background: #1e2a38; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00ff7f44; }
+
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Orbitron:wght@700&display=swap');
+
+.hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #030508;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 255, 127, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 127, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+  z-index: 1;
+}
+
+.navbar {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 50px;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-text {
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.dashboard-btn {
+  background: #00ff7f;
+  color: #000;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-family: 'Inter', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(0, 255, 127, 0.3);
+}
+
+.dashboard-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 255, 127, 0.5);
+}
+
+.main-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 255, 127, 0.08) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  max-width: 900px;
+  width: 100%;             /* ← FIX */
+  margin: 0 auto;          /* ← FIX */
+  padding-top: 10vh;
+}
+
+.top-label {
+  color: #00ff7f;
+  text-transform: uppercase;
+  letter-spacing: 6px;     /* ← wider for design match */
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.main-title {
+  font-size: 5rem;
+  font-weight: 800;
+  color: white;
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+  margin: 0;
+}
+
+.highlight-glow {
+  color: #00ff7f;
+  text-shadow: 0 0 25px rgba(0, 255, 127, 0.6);
+}
+
+.description {
+  color: #94a3b8;
+  max-width: 650px;
+  margin: 30px auto;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.cta-button {
+  background: #00ff7f;
+  color: #000;
+  padding: 18px 45px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 30px rgba(0, 255, 127, 0.4);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cta-button:hover {
+  transform: scale(1.04) translateY(-3px);
+  box-shadow: 0 0 50px rgba(0, 255, 127, 0.6);
+}
+
+.status-dots {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 60px;
+}
+
+.dot { width: 14px; height: 14px; border-radius: 50%; }
+.dot-red   { background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
+.dot-amber { background: #ffbd2e; box-shadow: 0 0 10px #ffbd2e; }
+.dot-green { background: #27c93f; box-shadow: 0 0 10px #27c93f; }
+
+/* ── FEATURE CARDS ─────────────────────────────── */
+.features-section {
+  position: relative;
+  z-index: 3;
+  background-color: #030508;
+  padding: 80px 60px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.feature-card {
+  background: #0d1117;
+  border: 1px solid #1e2a38;
+  border-radius: 14px;
+  padding: 30px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: #00ff7f;
+  box-shadow: 0 0 20px rgba(0, 255, 127, 0.15);
+}
+
+.feature-card .card-icon {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.feature-card h3 {
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 12px 0;
+}
+
+.feature-card p {
+  color: #6b7a8d;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+
+.site-footer {
+  text-align: center;
+  color: #3a4a5a;
+  font-size: 0.85rem;
+  padding: 30px;
+  background-color: #030508;
+  position: relative;
+  z-index: 3;
+}
